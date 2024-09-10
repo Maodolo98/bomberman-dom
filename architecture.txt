@@ -1,0 +1,24 @@
+/bomberman-dom
+  ├── /cmd
+  │     └── /gameServer         # Main entry point for the game server
+  ├── /internal
+  │     ├── /game               # Game mechanics, player state, and game logic
+  │     │    ├── game.go        # Core game loop (event loop) & logic
+  │     │    ├── player.go      # Player states and actions
+  │     │    ├── map.go         # Game map generation & management
+  │     │    └── powerups.go    # Power-ups logic and mechanics
+  │     └── /network            # WebSockets handling
+  │          ├── websocket.go   # WebSocket connections & messaging
+  │          ├── chat.go        # Chat system using WebSockets
+  │          └── sync.go        # Game state synchronization
+  ├── /assets
+  │     └── /sprites            # Game images like players, bombs, blocks, etc.
+  ├── /frontend
+  │     ├── index.html          # Entry point of the front-end
+  │     ├── /css                # Stylesheets
+  │     ├── /js
+  │     │    └── game.js        # Front-end game logic (written in Go using GopherJS)
+  │     └── /websocket          # Front-end WebSocket logic for communication
+  ├── /scripts                   # Deployment, build, run scripts
+  ├── /tests                     # Unit tests for game mechanics
+  └── go.mod                     # Go module definition
