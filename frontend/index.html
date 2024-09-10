@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bomberman DOM Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="game-board"></div>
+        <div id="game-ui">
+            <div id="chat-container">
+                <div id="chat-box"></div>
+                <div id="chat-input-container">
+                    <input type="text" id="chat-input" placeholder="Type your message...">
+                    <button id="send-chat-button">Send</button>
+                </div>
+            </div>
+            <div id="player-info">
+                <p id="player-name">Player: <span id="player-username"></span></p>
+                <p id="player-lives">Lives: <span id="lives-count">3</span></p>
+                <p id="player-bombs">Bombs: <span id="bombs-count">1</span></p>
+                <p id="player-speed">Speed: <span id="speed-count">1.0</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

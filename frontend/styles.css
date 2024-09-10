@@ -1,0 +1,135 @@
+/* General Page Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+}
+
+/* Game Container */
+#game-container {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    height: 80vh;
+    border: 2px solid #333;
+    background-color: #fff;
+}
+
+/* Game Board */
+#game-board {
+    position: relative;
+    width: 70%;
+    height: 100%;
+    background-color: #e0e0e0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 32px);
+    grid-template-rows: repeat(auto-fill, 32px);
+    border-right: 2px solid #333;
+}
+
+/* Sidebar for Chat */
+#sidebar {
+    width: 30%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+/* Chat Section */
+#chat {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+#chat h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+#chat-box {
+    flex-grow: 1;
+    background-color: #f9f9f9;
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+    height: 80%;
+}
+
+#chat-input {
+    width: calc(100% - 70px);
+    padding: 5px;
+    font-size: 1rem;
+}
+
+#send-chat-button {
+    padding: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Player Styles */
+.player {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: blue;
+    border: 2px solid #fff;
+    border-radius: 4px;
+}
+
+/* Bomb Styles */
+.bomb {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: red;
+    border-radius: 50%;
+    border: 2px solid #fff;
+}
+
+/* Power-up Styles */
+.power-up {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+}
+
+.power-up.Bomb {
+    background-color: yellow;
+}
+
+.power-up.Flame {
+    background-color: orange;
+}
+
+.power-up.Speed {
+    background-color: green;
+}
+
+/* Wall Styles */
+.wall {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: #333;
+    border: 2px solid #222;
+}
+
+/* Destructible Block Styles */
+.block {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background-color: #555;
+    border: 2px solid #444;
+}
