@@ -1,6 +1,6 @@
-import router from "../lib/index.js"
-import models from "./models/models.js";
-import { ws } from "../utils/socket.js";
+import router from "../../mini-framework/index.js"
+import models from "./models/type.js";
+import { ws } from "../fonction/socket.js";
 
 const { createElement, appendChildren } = router;
 

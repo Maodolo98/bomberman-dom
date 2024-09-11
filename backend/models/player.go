@@ -30,7 +30,7 @@ type Bomb struct {
 	Impact   []Position `json:"impact"`
 }
 
-// NewPlayer creates a new player.
+
 func NewPlayer(nickname string, position *Position, team *Team, conn *websocket.Conn) *Player {
 	return &Player{
 		ID:             uuid.New(),
@@ -45,7 +45,7 @@ func NewPlayer(nickname string, position *Position, team *Team, conn *websocket.
 	}
 }
 
-// Send sends a message to the player.
+
 func (p *Player) Send(response *Response) {
 	if p.Conn == nil {
 		return
@@ -53,14 +53,14 @@ func (p *Player) Send(response *Response) {
 	p.Conn.WriteJSON(response)
 }
 
-// SetPosition sets the position.
+
 func (p *Player) SetPosition(position *Position) {
 	p.Lock()
 	defer p.Unlock()
 	p.Position = position
 }
 
-// SetTeam sets the team.
+
 func (p *Player) SetTeam(team *Team) {
 	p.Lock()
 	defer p.Unlock()
@@ -76,7 +76,7 @@ func (p *Player) LifeDown() bool {
 	return p.Life == 0
 }
 
-// IsDead returns true if the player is dead.
+
 func (p *Player) IsDead() bool {
 	p.RLock()
 	defer p.RUnlock()
@@ -93,7 +93,7 @@ func (b *Bomb) NewBomb(x, y int, power string) {
 
 func (b *Bomb) Explode(team *Team) []string {
 	gameMap := team.GameMap
-	// playerList := team.Players
+	
 	b.Timer = 0
 	b.Exploded = true
 	deadPlayers := []string{}
@@ -111,8 +111,8 @@ func (b *Bomb) Explode(team *Team) []string {
 			response.FromImpact(b.Position.X, b.Position.Y)
 		}
 	}
-	// Assuming you have a global game map or grid
-	// Replace the positions around the bomb with 100
+	
+	
 	if b.Position.X+1 < len(*gameMap) {
 		cell = (*gameMap)[b.Position.X+1][b.Position.Y]
 		if cell != "wall" {
@@ -215,7 +215,7 @@ func (b *Bomb) Explode(team *Team) []string {
 	b.Exploded = true
 	team.Broadcast(response)
 
-	// log.Println(deadPlayers, "deadPlayers")
+	
 	return deadPlayers
 }
 
@@ -233,7 +233,7 @@ func (b *Bomb) RemoveExplosion(team *Team) {
 		position.Update(b.Position.X, b.Position.Y)
 		powerFound[position] = power
 	}
-	// Replace the positions around the bomb with 0
+	
 	if b.Position.X+1 < len(*gameMap) && (*gameMap)[b.Position.X+1][b.Position.Y] != "wall" {
 		(*gameMap)[b.Position.X+1][b.Position.Y] = "empty"
 		resp.FromImpact(b.Position.X+1, b.Position.Y)
@@ -317,10 +317,10 @@ func (b *Bomb) RemoveExplosion(team *Team) {
 			team.Broadcast(resp)
 		}
 	}
-	// else {
-	// 	resp.FromTeam(team, PowerFound)
-	// 	team.Broadcast(resp)
-	// }
+	
+	
+	
+	
 
-	// log.Println("Explosion removed", gameMap)
+	
 }
