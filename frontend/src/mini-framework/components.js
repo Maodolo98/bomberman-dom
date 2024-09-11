@@ -97,17 +97,16 @@ import {
     updateElement,
     addListener,
     removeListeners,
-} from './core/dom/index.js';
+} from './dom.js';
 
 import {
     StateManager,
     bind
-} from  './core/state/index.js';
+} from  './state.js';
 
-import Router from './core/router/index.js';
+import Router from './router.js';
 
 
-import Component from "./Components.js";
 
 /**
  * Renders a component into the given container in the DOM.

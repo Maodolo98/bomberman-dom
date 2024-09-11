@@ -1,13 +1,3 @@
-// src/core/state/index.js
-
-import StateManager from './StateManager.js';
-import bind from './bind.js';
-
-export { StateManager, bind };
-// state related code here
-
-
-
 export default function bind(element, property, stateManager) {
     // Initial sync from state to UI
     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA' || element.tagName === 'SELECT') {
@@ -35,7 +25,7 @@ export default function bind(element, property, stateManager) {
     });
 }
 
-class StateManager {
+export default class StateManager {
     /**
      * Creates an instance of the StateManager.
      * @param {Object} initialState The initial state object.
