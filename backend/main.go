@@ -20,11 +20,11 @@ func main() {
 
 	mux := http.NewServeMux()
 
-	fs := http.FileServer(http.Dir("../client/static/"))
-	mux.Handle("/static/", http.StripPrefix("/static/", fs))
+	fs := http.FileServer(http.Dir("../frontend/src/"))
+	mux.Handle("/src/", http.StripPrefix("/src/", fs))
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		template, err := template.ParseFiles("../client/index.html")
+		template, err := template.ParseFiles("../frontend/index.html")
 		if err != nil {
 			http.Error(w, "Failed to parse template: "+err.Error(), http.StatusInternalServerError)
 			return
