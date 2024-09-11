@@ -1,4 +1,13 @@
-export default function bind(element, property, stateManager) {
+// dom/bind.js
+
+/**
+ * Binds a DOM element to a property in a state manager.
+ *
+ * @param {HTMLElement} element - The DOM element to bind.
+ * @param {string} property - The state property to bind to.
+ * @param {StateManager} stateManager - The state manager instance.
+ */
+function bind(element, property, stateManager) {
     // Initial sync from state to UI
     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA' || element.tagName === 'SELECT') {
         element.value = stateManager.state[property];
@@ -25,10 +34,15 @@ export default function bind(element, property, stateManager) {
     });
 }
 
-export default class StateManager {
+// state/StateManager.js
+
+/**
+ * Manages the state and provides mechanisms for listening to state changes.
+ */
+ class StateManager {
     /**
      * Creates an instance of the StateManager.
-     * @param {Object} initialState The initial state object.
+     * @param {Object} initialState - The initial state object.
      */
     constructor(initialState = {}) {
         this.state = initialState; // The current state
@@ -38,7 +52,7 @@ export default class StateManager {
 
     /**
      * Updates the state and notifies listeners of changed properties.
-     * @param {Object} newState A partial state object with updates.
+     * @param {Object} newState - A partial state object with updates.
      */
     setState(newState) {
         let shouldRender = false;
@@ -60,8 +74,8 @@ export default class StateManager {
 
     /**
      * Adds a listener for changes to a specific property.
-     * @param {String} property The property name to listen for.
-     * @param {Function} listener The callback to execute on property changes.
+     * @param {string} property - The property name to listen for.
+     * @param {Function} listener - The callback to execute on property changes.
      */
     addListener(property, listener) {
         if (!this.listeners.has(property)) {
@@ -72,7 +86,7 @@ export default class StateManager {
 
     /**
      * Notifies all listeners about a change to a specific property.
-     * @param {String} property The property name that changed.
+     * @param {string} property - The property name that changed.
      */
     notifyListeners(property) {
         if (this.listeners.has(property)) {
@@ -84,8 +98,8 @@ export default class StateManager {
 
     /**
      * Removes a listener for a specific property.
-     * @param {String} property The property name to remove the listener for.
-     * @param {Function} listener The listener function to remove.
+     * @param {string} property - The property name to remove the listener for.
+     * @param {Function} listener - The listener function to remove.
      */
     removeListener(property, listener) {
         if (this.listeners.has(property)) {
@@ -98,7 +112,5 @@ export default class StateManager {
         }
     }
 }
-
-
-
-
+ 
+export {StateManager, bind}

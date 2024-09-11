@@ -1,9 +1,11 @@
-import router from "../../mini-framework/index.js"
+// Imports
+import router from "../../mini-framework/index.js";
 import models from "./models/type.js";
 import { ws } from "../fonction/socket.js";
 
 const { createElement, appendChildren } = router;
 
+// WaitingRoom Component
 class WaitingRoom extends router.Component {
     constructor(props, stateManager) {
         super(props);
@@ -13,6 +15,7 @@ class WaitingRoom extends router.Component {
         if (!this.stateManager.state.id) {
             this.router.navigate('/');
         }
+
         const resp = new models.Response().fromJSON(stateManager.state);
         this.state = { ...this.state, ...resp };
     }
@@ -29,6 +32,7 @@ class WaitingRoom extends router.Component {
         if (data.error) {
             alert(data.error);
             this.router.navigate('/');
+            return;
         }
 
         const resp = new models.Response().fromJSON(data);
@@ -38,7 +42,9 @@ class WaitingRoom extends router.Component {
         }
 
         if (data.type === 'playing') {
-            this.setState({ team: { ...this.state.team, state: 'playing', map: resp.team.map } });
+            this.setState({
+                team: { ...this.state.team, state: 'playing', map: resp.team.map }
+            });
             this.stateManager.setState({ ...this.state });
             this.router.navigate('/game');
         }
@@ -49,14 +55,13 @@ class WaitingRoom extends router.Component {
 
         if (rsp.type === 'join') {
             const playersul = document.getElementById('players_list');
-
             if (playersul) {
                 playersul.innerHTML = '';
                 rsp.team.players.forEach(player => {
                     if (player.id !== this.state.id) {
                         const li = createElement('li', { class: 'player' }, [
                             createElement('img', { class: 'player-avatar', src: `static/assets/avatars/${player.avatar}.png` }),
-                            createElement('span', { class: 'player-name' }, player.nickname),
+                            createElement('span', { class: 'player-name' }, player.nickname)
                         ]);
                         playersul.appendChild(li);
                     }
@@ -65,33 +70,24 @@ class WaitingRoom extends router.Component {
         }
     }
 
-
-
     countdown(duration) {
         const endTime = new Date().getTime() + (duration * 1000);
 
-        function updateTime() {
+        const updateTime = () => {
             const now = new Date().getTime();
             const distance = endTime - now;
 
             if (distance < 0) {
                 document.getElementById('countdown').innerHTML = '';
             } else {
-                // const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-                // const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                // const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-                // const seconds = Math.floor((distance % (1000 * 60)) / 1000);
                 const seconds = Math.floor(distance / 1000);
-
                 document.getElementById('countdown').innerHTML = `Game starts in ${seconds}`;
-
                 requestAnimationFrame(updateTime);
             }
-        }
+        };
 
         updateTime();
     }
-
 
     render() {
         const rsp = new models.Response().fromJSON(this.state);
@@ -118,7 +114,7 @@ class WaitingRoom extends router.Component {
                         if (player.id !== this.state.id) {
                             return createElement('li', { class: 'player' }, [
                                 createElement('img', { class: 'player-avatar', src: `static/assets/avatars/${player.avatar}.png` }),
-                                createElement('span', { class: 'player-name' }, player.nickname),
+                                createElement('span', { class: 'player-name' }, player.nickname)
                             ]);
                         }
                     })
@@ -127,7 +123,6 @@ class WaitingRoom extends router.Component {
             createElement('div', { id: 'countdown', class: 'countdown' }, '')
         ]);
     }
-
 }
 
 export default WaitingRoom;

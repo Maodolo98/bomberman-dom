@@ -1,8 +1,15 @@
+// dom/elementUtils.js
 
-export {createElement, updateElement, listenerManager}
-
-
-function createElement(tagName, attributes = {}, children = [], condition = true) {
+/**
+ * Creates a new DOM element with specified attributes and children.
+ *
+ * @param {string} tagName - The type of the element to create.
+ * @param {Object} [attributes={}] - An object of attributes to set on the element.
+ * @param {Array|string|Node} [children=[]] - The children to append to the element.
+ * @param {boolean} [condition=true] - Condition to determine whether to create the element.
+ * @returns {HTMLElement|DocumentFragment} - The created DOM element or a DocumentFragment.
+ */
+export function createElement(tagName, attributes = {}, children = [], condition = true) {
     if (!condition) {
         return document.createDocumentFragment();
     }
@@ -18,20 +25,7 @@ function createElement(tagName, attributes = {}, children = [], condition = true
         } else {
             // It's a regular attribute
             element.setAttribute(key, attributes[key]);
-            if (element.tagName === 'INPUT' && key === 'checked' && !attributes[key]) {
-                // Special case for input elements
-                element.removeAttribute('checked');
-            }
-
-            if (element.tagName === "BUTTON" && key === 'disabled' && attributes[key]) {
-                // Special case for button elements
-                element.removeAttribute('disabled');
-            }
-            if (element.tagName === "AUDIO" && key === "loop" && !attributes[key]) {
-                // Special case for audio elements
-                element.removeAttribute("loop");
-            }
-
+            handleSpecialAttributes(element, key, attributes[key]);
         }
     });
 
@@ -39,42 +33,67 @@ function createElement(tagName, attributes = {}, children = [], condition = true
     const safeChildren = Array.isArray(children) ? children : [children];
 
     // Recursively append children
-    const appendChildren = (parent, children) => {
-        children.forEach(child => {
-            if (typeof child === 'string') {
-                parent.appendChild(document.createTextNode(child));
-            } else if (Array.isArray(child)) {
-                // If child is an array, recursively append its elements
-                appendChildren(parent, child);
-            } else if (child instanceof Node) {
-                parent.appendChild(child);
-            } else if (child === null || child === undefined) {
-                // Optionally handle null or undefined children
-                // For example, by ignoring them or appending a placeholder
-                // This part is up to your requirements
-            } else {
-                console.warn('Unsupported child type:', child);
-            }
-        });
-    };
-
-    // Append children to the element
     appendChildren(element, safeChildren);
 
     return element;
 }
 
+/**
+ * Handles special attributes for specific HTML elements.
+ *
+ * @param {HTMLElement} element - The DOM element to modify.
+ * @param {string} key - The attribute key.
+ * @param {any} value - The attribute value.
+ */
+function handleSpecialAttributes(element, key, value) {
+    if (element.tagName === 'INPUT' && key === 'checked' && !value) {
+        element.removeAttribute('checked');
+    }
+    if (element.tagName === 'BUTTON' && key === 'disabled' && value) {
+        element.removeAttribute('disabled');
+    }
+    if (element.tagName === 'AUDIO' && key === 'loop' && !value) {
+        element.removeAttribute('loop');
+    }
+}
 
+/**
+ * Recursively appends children to a parent element.
+ *
+ * @param {HTMLElement} parent - The parent element.
+ * @param {Array} children - The children to append.
+ */
+function appendChildren(parent, children) {
+    children.forEach(child => {
+        if (typeof child === 'string') {
+            parent.appendChild(document.createTextNode(child));
+        } else if (Array.isArray(child)) {
+            // If child is an array, recursively append its elements
+            appendChildren(parent, child);
+        } else if (child instanceof Node) {
+            parent.appendChild(child);
+        } else if (child === null || child === undefined) {
+            // Optionally handle null or undefined children
+        } else {
+            console.warn('Unsupported child type:', child);
+        }
+    });
+}
 
-
-// dom/listenersManager
+// dom/listenerManager.js
 
 let listenerIdCounter = 0;
 const elementListenersMap = new Map();
 
-function addListener(element, eventType, listener) {
-
-        if (!element) {
+/**
+ * Adds an event listener to an element.
+ *
+ * @param {HTMLElement} element - The DOM element to add the listener to.
+ * @param {string} eventType - The type of the event (e.g., 'click').
+ * @param {Function} listener - The event listener function.
+ */
+export function addListener(element, eventType, listener) {
+    if (!element) {
         console.error('Attempted to add a listener to a non-existent element');
         return;
     }
@@ -84,7 +103,6 @@ function addListener(element, eventType, listener) {
         element._listenerId = ++listenerIdCounter;
     }
 
-
     // Retrieve existing listeners for the element, or initialize if none exist
     const listeners = elementListenersMap.get(element._listenerId) || {};
     
@@ -92,7 +110,7 @@ function addListener(element, eventType, listener) {
     if (!listeners[eventType]) {
         listeners[eventType] = [];
     } else if (!Array.isArray(listeners[eventType])) {
-        // If the existing listener is not an array (for backward compatibility), convert it into an array
+        // If the existing listener is not an array, convert it into an array
         listeners[eventType] = [listeners[eventType]];
     }
 
@@ -104,17 +122,20 @@ function addListener(element, eventType, listener) {
     elementListenersMap.set(element._listenerId, listeners);
 }
 
-function removeListeners(element) {
+/**
+ * Removes all event listeners from an element.
+ *
+ * @param {HTMLElement} element - The DOM element to remove listeners from.
+ */
+export function removeListeners(element) {
     if (!element._listenerId) return;
     const listeners = elementListenersMap.get(element._listenerId);
     if (listeners) {
         Object.keys(listeners).forEach(eventType => {
-            // Assuming each eventType can have multiple listeners
             const eventListeners = listeners[eventType];
             if (Array.isArray(eventListeners)) {
                 eventListeners.forEach(listener => element.removeEventListener(eventType, listener));
             } else {
-                // Handle the case where it's a single function directly
                 element.removeEventListener(eventType, eventListeners);
             }
         });
@@ -122,13 +143,19 @@ function removeListeners(element) {
     elementListenersMap.delete(element._listenerId);
 }
 
+// dom/updateElement.js
 
-//dom/updateElement
 
-import { addListener, removeListeners } from './listenerManager.js';
+/**
+ * Updates a DOM element with new properties.
+ *
+ * @param {HTMLElement} element - The DOM element to update.
+ * @param {Object} updates - The updates to apply to the element.
+ * @returns {HTMLElement} - The updated DOM element.
+ */
+export function updateElement(element, updates) {
+    console.log("updateElement", element, updates);
 
-function updateElement(element, updates) {
-    console.log("updateElement", element, updates)
     // Update text content
     if (typeof updates.text !== 'undefined') {
         element.textContent = updates.text;
@@ -146,7 +173,7 @@ function updateElement(element, updates) {
         });
     }
 
-     // Update event listeners
+    // Update event listeners
     if (typeof updates.listeners !== 'undefined') {
         removeListeners(element);  // Remove existing listeners
         Object.keys(updates.listeners).forEach(eventType => {
@@ -156,7 +183,3 @@ function updateElement(element, updates) {
 
     return element;
 }
-
-export { updateElement}
-export { createElement };
-export { addListener, removeListeners }

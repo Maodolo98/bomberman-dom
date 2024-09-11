@@ -1,4 +1,5 @@
-class Component {
+// Component Class Definition
+export default class Component {
     constructor(props = {}, stateManager) {
         this.props = props;
         this.state = {};
@@ -8,10 +9,10 @@ class Component {
         this.init(); // Custom initialization logic for subclasses
     }
 
-    init() {
-        // Initialization logic for subclasses
-    }
+    // Initialization logic for subclasses
+    init() {}
 
+    // Update component state and handle re-rendering
     setState(newState) {
         const oldState = { ...this.state };
         this.state = { ...this.state, ...newState };
@@ -24,28 +25,29 @@ class Component {
         }
     }
 
-    componentDidMount() {
-        // Lifecycle hook for after the component mounts
-    }
+    // Lifecycle hook for after the component mounts
+    componentDidMount() {}
 
-    componentDidUpdate(oldState, newState) {
-        // Lifecycle hook for after the component updates
-    }
+    // Lifecycle hook for after the component updates
+    componentDidUpdate(oldState, newState) {}
 
+    // Lifecycle hook for before the component unmounts
     componentWillUnmount() {
-        // Lifecycle hook for before the component unmounts
         this.unsubscribeAll();
     }
 
+    // Should be implemented by subclasses to return HTML content
     render() {
-        // Should be implemented by subclasses to return HTML content
+        throw new Error('Render method not implemented');
     }
 
+    // Subscribe to state changes
     subscribeToState(property, callback) {
         this.stateManager.addListener(property, callback);
         this.subscriptions.push({ property, callback });
     }
 
+    // Unsubscribe from all state changes
     unsubscribeAll() {
         this.subscriptions.forEach(({ property, callback }) => {
             this.stateManager.removeListener(property, callback);
@@ -53,6 +55,7 @@ class Component {
         this.subscriptions = [];
     }
 
+    // Mount component to the DOM
     mount(container) {
         let mountPoint = container;
         if (typeof container === 'string') {
@@ -72,6 +75,7 @@ class Component {
         this.bindEvents(); // Attach any required event listeners
     }
 
+    // Unmount component from the DOM
     unmount() {
         if (this.element) {
             this.componentWillUnmount(); // Lifecycle hook before unmounting
@@ -79,6 +83,7 @@ class Component {
         }
     }
 
+    // Re-render the component's content
     update() {
         if (this.element) {
             this.element.innerHTML = this.render(); // Re-render the component's content
@@ -86,44 +91,6 @@ class Component {
         }
     }
 
-    bindEvents() {
-        // Placeholder for subclasses to attach event listeners
-    }
+    // Placeholder for subclasses to attach event listeners
+    bindEvents() {}
 }
-
-// Import core modules
-import {
-    createElement,
-    updateElement,
-    addListener,
-    removeListeners,
-} from './dom.js';
-
-import {
-    StateManager,
-    bind
-} from  './state.js';
-
-import Router from './router.js';
-
-
-
-/**
- * Renders a component into the given container in the DOM.
- *
- * @param {Component} component - The component to render.
- * @param {HTMLElement} container - The DOM container to render the component into.
- */
-
-// Export the framework's public API
-export default {
-    createElement, // Function to create DOM elements
-    updateElement, // Function to update DOM elements
-    addListener, // Function to add event listeners
-    removeListeners, // Function to remove event listeners
-    StateManager, // State management functionality
-    bind, // Function for state binding
-    Component, // Base class for framework components
-    Router, // Router class
-};
-

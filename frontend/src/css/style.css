@@ -1,7 +1,7 @@
 :root {
-  --sprite-sheet-explosion: url("/static/assets/explosion.png");
-  --sprite-sheet-bomb: url("/static/assets/bomb.png");
-  --custom-cursor: url("/static/assets/aim.png") 7 7, auto;
+  --sprite-sheet-explosion: url("/src/assets/explosion.png");
+  --sprite-sheet-bomb: url("/src/assets/bomb.png");
+  --custom-cursor: url("/src/assets/aim.png") 7 7, auto;
 }
 
 * {
@@ -19,8 +19,8 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
-  background-image: url(https://cdn.discordapp.com/attachments/1208174654309666917/1228150284275159150/starry-sky-stars-black-glitter-1195683-wallhere.com.jpg?ex=662aff15&is=66188a15&hm=a4eb37288e589ae33c1b7dff80a0d1fa1028dbf6b3c683c1c8a910c762078427&);
-  background-size: cover;
+  /*background-image: url(https://cdn.discordapp.com/attachments/1208174654309666917/1228150284275159150/starry-sky-stars-black-glitter-1195683-wallhere.com.jpg?ex=662aff15&is=66188a15&hm=a4eb37288e589ae33c1b7dff80a0d1fa1028dbf6b3c683c1c8a910c762078427&);*/
+  display: cover;
   height: 100vh;
   overflow: hidden;
 }
