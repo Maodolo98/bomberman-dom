@@ -1,5 +1,5 @@
 import router from "../mini-framework/index.js";
-import engine from "./bomber/index.js";
+import engine from "./bomber/home.js";
 
 // Create a new StateManager instance to manage the application state
 const stateManager = new router.StateManager();

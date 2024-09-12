@@ -82,16 +82,16 @@ class Home extends router.Component {
 
     render() {
         return createElement('div', { class: 'game' }, [
-            createElement('h1', { class: 'title' }, 'Welcome to Bomberman Tournament'),
+            createElement('h1', { class: 'title' }, 'Bomberman DOM'),
             createElement('div', { class: 'box' }, [
                 createElement('input', {
                     class: 'new-nickname',
                     type: 'text',
                     id: 'newPlayerInput',
-                    placeholder: 'Choose a nickname',
+                    placeholder: 'Enter your name',
                     value: '',
                 }),
-                createElement('button', { onclick: (element) => { this.joinRoom(element) }, id: "join" }, 'Join Room')
+                createElement('button', { onclick: (element) => { this.joinRoom(element) }, id: "join" }, 'Submit')
             ])
         ]);
     }
