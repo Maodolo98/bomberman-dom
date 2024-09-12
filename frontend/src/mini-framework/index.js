@@ -13,7 +13,7 @@ import {
 
 import Router from './router.js';
 
-import Component from './Components.js';
+import Component from './components.js';
 
 
 /**
