@@ -13,6 +13,7 @@ git add .
 # Committing with the provided commit message
 git commit -m "$1"
 
+
 # Check if commit was successful
 if [ $? -eq 0 ]; then
     echo "Commit successful."
