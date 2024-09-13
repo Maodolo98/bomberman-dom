@@ -45,21 +45,25 @@ body,
 }
 
 .cell {
+  background-color: black;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
   transition: background-image 0.5s ease-in-out;
 }
 .cell.wall {
-  background-color: blue;
+  background-image: url(block.svg);
+  background-size: cover;
  
 }
 .cell.block {
-  background-color: green;
+  background-image: url(blockk.svg);
+  background-size: cover;
  
 }
 .cell.a {
   background-image: url("../assets/avatars/a.png");
+  background-size: cover;
  
 }
 .cell.b {
@@ -85,6 +89,9 @@ body,
 .cell.lindworm {
   background-color: pink;
  
+}
+img {
+  height: 25px;
 }
 #players,
 #messages {

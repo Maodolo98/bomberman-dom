@@ -66,7 +66,7 @@ class Chat extends router.Component {
             createElement('div', { class: 'chat_header' }, [
                 playersObj.map(player => {
                     return createElement('div', { class: 'player', id: `${player.id}-life` }, [
-                        createElement('img', { src: `/static/assets/avatars/${player.avatar}.png`, alt: player.nickname }),
+                        createElement('img', { src: `/src/assets/avatars/${player.avatar}.png`, alt: player.nickname }),
                         createElement('p', {}, player.nickname),
                         createElement('div', { class: 'player-status' }, player.status),
                         createElement('div', { class: 'player-life' }, [
