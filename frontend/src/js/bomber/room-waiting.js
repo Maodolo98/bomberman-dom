@@ -98,7 +98,7 @@ class WaitingRoom extends router.Component {
             ]),
             createElement('div', { class: 'header' }, [
                 createElement('div', { class: 'player' }, [
-                    createElement('img', { src: `static/assets/avatars/${rsp.avatar}.png`, class: 'player-avatar' }),
+                    createElement('img', { src: `src/assets/avatars/${rsp.avatar}.png`, class: 'player-avatar' }),
                 ]),
                 createElement('span', { class: 'players-header' }, [
                     createElement('h2', { class: 'player-name' }, `Nickname: ${rsp.nickname}`),

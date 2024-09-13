@@ -14,6 +14,9 @@
 #app {
     width: 100vw;
     height: 100vh;
+    background-image: url(back.svg);
+    background-repeat: no-repeat;
+    background-size: cover;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -25,6 +28,7 @@ body {
     background-color: #1e1e1e;
     color: #d3d3d3;
     display: flex;
+
     justify-content: center;
     align-items: center;
     height: 100vh;
@@ -63,6 +67,9 @@ input#newPlayerInput {
     width: 250px;
     text-align: center;
     margin-bottom: 30px;
+}
+input#newPlayerInput::placeholder{
+    color: #c3c3c3;
 }
 
 
@@ -114,71 +121,6 @@ button:hover {
     align-items: center;
 }
 
-
-.waiting-room {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    width: 300px;
-    gap: 15px;
-    padding: 20px;
-    width: 400px;
-    height: 400px;
-    background: var(--color2);
-    border-radius: 5px;
-    position: relative;
-}
-.team {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 400px;
-    color: var(--color3);
-}
-.waiting-room .header {
-    position: absolute;
-    top: 70px;
-    display: flex;
-    align-items: center;
-    width: 400px;
-    height: 50px;
-    padding: 10px;
-}
-.waiting-room .header .player {
-    width: 40px !important;
-    height: 40px !important;
-    border-radius: 5px;
-}
-.waiting-room .header .players-header {
-    display: flex;
-    flex-direction: column;
-    padding-left: 20px;
-    justify-content: center;
-    gap: 5px;
-}
-.waiting-room .players-header .player-name {
-    font-size: 12px;
-    color: var(--color3);
-    white-space: nowrap;
-    overflow: hidden;
-}
-.waiting-room .players-header .waiting {
-    display: flex;
-    align-items: center;
-    font-size: 18px;
-    gap: 10px;
-    color: var(--color3);
-}
-.waiting-room .list {
-    display: flex;
-    gap: 17px;
-    align-items: center;
-}
 .container {
     display: grid;
     grid-template-columns: 3fr minmax(300px, 1fr);
@@ -228,29 +170,9 @@ button:hover {
     width: 90%;
     height: 180px;
 }
-.player {
-    display: block;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    width: 50px;
-    height: 50px;
-    padding: 10px;
-    background: var(--color4);
-    border-radius: 5px;
-}
-.player img {
-    position: absolute;
-    align-self: center;
-    justify-self: center;
-    width: 95%;
-    height: 95%;
-    left: 1.7px;
-    top: 1.5px;
-    border-radius: 5px;
-}
+
+
 .player .player-name {
-    position: absolute;
     justify-self: center;
     bottom: -18px;
     font-size: 12px;
@@ -297,3 +219,180 @@ button:hover {
     background: #ff0000;
 }
 
+/* Style général pour la salle d'attente */
+.waiting-room {
+    display: grid;
+    justify-content: space-between;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+    background-color: #2e3440;
+    color: #eceff4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Conteneur de l'équipe */
+.team {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.team-name {
+    font-size: 2.8rem;
+    color: #88c0d0;
+    margin-bottom: 30px;
+}
+
+/* Partie des joueurs */
+.players {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#players_list {
+    display: flex;
+    justify-content: space-around;
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+}
+
+.player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.player:hover {
+    transform: scale(1.05);
+}
+
+.player-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background-color: #4c566a;
+    border: 2px solid #88c0d0;
+}
+
+.player-name {
+    margin-top: 10px;
+    font-size: 1.3rem;
+    color: #eceff4;
+}
+
+/* En-tête contenant le joueur connecté */
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+    background-color: #3b4252;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.players-header {
+    margin-left: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.players-header h2 {
+    font-size: 1.6rem;
+    margin: 0;
+}
+
+.waiting {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.waiting h3 {
+    margin-right: 10px;
+    font-size: 1.3rem;
+    color: #81a1c1;
+}
+
+.bx-loader {
+    font-size: 1.6rem;
+    color: #eceff4;
+}
+
+/* Countdown avant le début du jeu */
+.countdown {
+    font-size: 2.2rem;
+    color: #d08770;
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Style pour le chat ou la partie droite */
+.chat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #4c566a;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.chat-header span {
+    font-size: 1.2rem;
+    color: #eceff4;
+}
+
+.chat-messages {
+    flex-grow: 1;
+    width: 100%;
+    background-color: #3b4252;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    padding: 10px;
+    color: #eceff4;
+    overflow-y: auto;
+}
+
+.chat-input {
+    display: flex;
+    width: 100%;
+}
+
+.chat-input input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    margin-right: 10px;
+    background-color: #434c5e;
+    color: #eceff4;
+}
+
+.chat-input button {
+    padding: 12px 25px;
+    background-color: #5e81ac;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.chat-input button:hover {
+    background-color: #81a1c1;
+}

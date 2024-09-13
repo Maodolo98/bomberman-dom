@@ -59,7 +59,7 @@ body,
  
 }
 .cell.a {
-  background-color: red;
+  background-image: url("../assets/avatars/a.png");
  
 }
 .cell.b {
