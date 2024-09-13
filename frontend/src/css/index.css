@@ -1,4 +1,23 @@
-/* Body and global styles */
+:root {
+    --color1: #222831;
+    --color2: #31363F;
+    --color3: #76ABAE;
+    --color4: #EEEEEE;
+    --color5: #31363f69;
+}
+ * {
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    list-style: none;
+}
+#app {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
 body {
     margin: 0;
     padding: 0;
@@ -11,9 +30,6 @@ body {
     height: 100vh;
     overflow: hidden;
 }
-
-
-
 /* Home container */
 #home {
     text-align: center;
@@ -21,25 +37,20 @@ body {
     z-index: 1; /* Ensuring content stays above the background */
 }
 
-/* Title styling */
 h1 {
     font-size: 3.5rem;
     color: #e0e0e0; /* Greyish white */
     letter-spacing: 0.05em;
 }
-
 h1 span {
     color: #00ffc3; /* Neon green accent for part of the title */
     text-shadow: 0 0 10px #00ffc3, 0 0 20px #00ffc3; /* Glowing text effect */
 }
-
-/* Subtitle styling */
 p {
     font-size: 1.1rem;
     color: #888; /* Grey for subtitle */
     margin-bottom: 20px;
 }
-
 /* Input styling */
 input#newPlayerInput {
     background: none;
@@ -55,7 +66,6 @@ input#newPlayerInput {
 }
 
 
-
 button {
     background-color: #6d48ff;
     color: white;
@@ -65,44 +75,227 @@ button {
     font-size: 1rem;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    cursor: pointer; /* Assure que le curseur change en pointer (main) */
+    cursor: pointer;/* Assure que le curseur change en pointer (main)*/
     transition: all 0.3s ease;
     box-shadow: 0 5px 15px rgba(109, 72, 255, 0.4); /* Button shadow */
 }
-
 button:hover {
         background-color:red;
-
     transform: translateY(-3px);
     box-shadow: 0 8px 25px rgba(109, 72, 255, 0.6);
     cursor: pointer; /* Confirme que le curseur change au survol */
 }
-
 button:active {
     transform: translateY(55px);
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
-
-/* Media query for mobile responsiveness */
-@media (max-width: 600px) {
-    h1 {
-        font-size: 2.5rem;
-    }
-
-    input[type="text"] {
-        width: 200px;
-        font-size: 1rem;
-    }
-
-    button {
-        padding: 10px 30px;
-        font-size: 0.9rem;
-    }
-}
-.home_button, .start_button, input[type="button"] {
+.home_button, .start_button, input[type="text"] {
     cursor: text;
 }
 .box {
     display: grid;
     justify-content: center;
+}
+@media (max-width: 600px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+    input[type="text"] {
+        width: 200px;
+        font-size: 1rem;
+    }
+    button {
+        padding: 10px 30px;
+        font-size: 0.9rem;
+    }
+}
+
+.game {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.waiting-room {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 300px;
+    gap: 15px;
+    padding: 20px;
+    width: 400px;
+    height: 400px;
+    background: var(--color2);
+    border-radius: 5px;
+    position: relative;
+}
+.team {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 400px;
+    color: var(--color3);
+}
+.waiting-room .header {
+    position: absolute;
+    top: 70px;
+    display: flex;
+    align-items: center;
+    width: 400px;
+    height: 50px;
+    padding: 10px;
+}
+.waiting-room .header .player {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 5px;
+}
+.waiting-room .header .players-header {
+    display: flex;
+    flex-direction: column;
+    padding-left: 20px;
+    justify-content: center;
+    gap: 5px;
+}
+.waiting-room .players-header .player-name {
+    font-size: 12px;
+    color: var(--color3);
+    white-space: nowrap;
+    overflow: hidden;
+}
+.waiting-room .players-header .waiting {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    gap: 10px;
+    color: var(--color3);
+}
+.waiting-room .list {
+    display: flex;
+    gap: 17px;
+    align-items: center;
+}
+.container {
+    display: grid;
+    grid-template-columns: 3fr minmax(300px, 1fr);
+    gap: 10px;
+    width: 100vw;
+    height: 100vh;
+    z-index: 10;
+}
+#game-chat {
+    grid-column: 2;
+}
+.chat-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    border-radius: 5px;
+    padding: 5px 5px 0 5px;
+}
+.chat-box .players {
+    width: 100%;
+    height: 225px;
+    background: var(--color2);
+    border-radius: 5px;
+}
+.players .header,
+.chat .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+}
+.header .title {
+    font-size: 16px;
+    font-weight: bold;
+    color: var(--color3);
+}
+.players-list {
+    display: grid;
+    grid-template-columns: repeat(3, 50px);
+    grid-auto-rows: auto;
+    grid-gap: auto;
+    align-items: center;
+    justify-content: space-around;
+    top: 0;
+    left: 0;
+    width: 90%;
+    height: 180px;
+}
+.player {
+    display: block;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 50px;
+    height: 50px;
+    padding: 10px;
+    background: var(--color4);
+    border-radius: 5px;
+}
+.player img {
+    position: absolute;
+    align-self: center;
+    justify-self: center;
+    width: 95%;
+    height: 95%;
+    left: 1.7px;
+    top: 1.5px;
+    border-radius: 5px;
+}
+.player .player-name {
+    position: absolute;
+    justify-self: center;
+    bottom: -18px;
+    font-size: 12px;
+    color: var(--color3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60px;
+}
+.player .player-status {
+    position: absolute;
+    top: 4.5px;
+    right: 4.5px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color2);
+}
+.player-status.online {
+    background: #06ff06ce;
+}
+.player-status.offline {
+    background: #ff0000d8;
+}
+.player .player-life {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    bottom: 4.5px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+}
+.player-life i {
+    width: 15px;
+    height: 15px;
+    margin: 0 2px;
+}
+.player-life i.lifefull {
+    background: #00ff00;
+}
+.player-life i.lifeempty {
+    background: #ff0000;
 }
