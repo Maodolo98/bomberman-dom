@@ -18,7 +18,7 @@ if [ $? -eq 0 ]; then
     echo "Commit successful."
     
     # Optionally push the commit (remove the comment if you want to enable pushing)
-    # git push
+git push
 else
     echo "Commit failed."
     exit 1
