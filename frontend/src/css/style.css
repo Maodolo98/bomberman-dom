@@ -45,7 +45,7 @@ body,
 }
 
 .cell {
-  background-color: black;
+  background-color: antiquewhite;
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
@@ -62,20 +62,19 @@ body,
  
 }
 .cell.a {
-  background-image: url("../assets/avatars/a.png");
-  background-size: cover;
+  background-image: url("../assets/avatars/a.svg");
  
 }
 .cell.b {
-  background-color: yellow;
+  background-image: url("../assets/avatars/b.svg");
  
 }
 .cell.c {
-  background-color: purple;
+  background-image: url("../assets/avatars/c.svg");
  
 }
 .cell.d {
-  background-color: orange;
+  background-image: url("../assets/avatars/d.svg");
  
 }
 .cell.flash {
@@ -129,7 +128,7 @@ img {
   width: 18px;
   height: 23px;
  
-  background-color: black;
+  background-image: url(bomb.svg);
   background-size: cover;
 }
 

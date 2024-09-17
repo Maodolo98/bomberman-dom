@@ -60,7 +60,7 @@ class WaitingRoom extends router.Component {
                 rsp.team.players.forEach(player => {
                     if (player.id !== this.state.id) {
                         const li = createElement('li', { class: 'player' }, [
-                            createElement('img', { class: 'player-avatar', src: `src/assets/avatars/${player.avatar}.png` }),
+                            createElement('img', { class: 'player-avatar', src: `src/assets/avatars/${player.avatar}.svg` }),
                             createElement('span', { class: 'player-name' }, player.nickname)
                         ]);
                         playersul.appendChild(li);
@@ -98,10 +98,10 @@ class WaitingRoom extends router.Component {
             ]),
             createElement('div', { class: 'header' }, [
                 createElement('div', { class: 'player' }, [
-                    createElement('img', { src: `src/assets/avatars/${rsp.avatar}.png`, class: 'player-avatar' }),
+                    createElement('img', { src: `src/assets/avatars/${rsp.avatar}.svg`, class: 'player-avatar' }),
                 ]),
                 createElement('span', { class: 'players-header' }, [
-                    createElement('h2', { class: 'player-name' }, `Nickname: ${rsp.nickname}`),
+                    createElement('h2', { class: 'player-name' }, `Username: ${rsp.nickname}`),
                     createElement('div', { class: 'waiting' }, [
                         createElement('h3', { class: 'players-header-title' }, 'waiting for players'),
                         createElement('i', { class: 'bx bx-loader bx-spin' })
@@ -113,7 +113,7 @@ class WaitingRoom extends router.Component {
                     rsp.team.players.map(player => {
                         if (player.id !== this.state.id) {
                             return createElement('li', { class: 'player' }, [
-                                createElement('img', { class: 'player-avatar', src: `src/assets/avatars/${player.avatar}.png` }),
+                                createElement('img', { class: 'player-avatar', src: `src/assets/avatars/${player.avatar}.svg` }),
                                 createElement('span', { class: 'player-name' }, player.nickname)
                             ]);
                         }

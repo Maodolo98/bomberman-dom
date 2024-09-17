@@ -396,3 +396,31 @@ button:hover {
 .chat-input button:hover {
     background-color: #81a1c1;
 }
+
+/* styles.css */
+
+/* Style pour le compte à rebours */
+.countdown {
+    font-family: Arial, sans-serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: #ff0000; /* Couleur rouge pour attirer l'attention */
+    text-align: center;
+    margin: 20px 0;
+    padding: 10px;
+    border: 2px solid #ff0000;
+    border-radius: 5px;
+    background-color: #fff3f3; /* Couleur de fond légèrement rosée */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.countdown span {
+    display: block;
+    font-size: 30px; /* Taille du texte du compte à rebours */
+    color: #ff0000; /* Couleur du texte */
+}
+
+.countdown .label {
+    font-size: 18px; /* Taille du texte pour le libellé */
+    color: #555; /* Couleur grise pour le libellé */
+}
