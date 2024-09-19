@@ -514,13 +514,7 @@ class Game extends router.Component {
         if (data.life > 0) {
             this.lifeDowm.data = data
         }
-        // console.log(chatContainer)
 
-        // Remove the notification after 2 seconds
-        // const out = setTimeout(() => {
-        //     removeChild(notification);
-        //     clearTimeout(out);
-        // }, 2000);
     }
 
     powerFound(data) {

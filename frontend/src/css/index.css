@@ -399,28 +399,33 @@ button:hover {
 
 /* styles.css */
 
-/* Style pour le compte à rebours */
 .countdown {
-    font-family: Arial, sans-serif;
-    font-size: 24px;
-    font-weight: bold;
-    color: #ff0000; /* Couleur rouge pour attirer l'attention */
-    text-align: center;
-    margin: 20px 0;
-    padding: 10px;
-    border: 2px solid #ff0000;
-    border-radius: 5px;
-    background-color: #fff3f3; /* Couleur de fond légèrement rosée */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 24px; /* Font size for the countdown text */
+    font-weight: bold; /* Make the text bold */
+    color: #fff; /* White color for the text */
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    padding: 10px 20px; /* Padding around the text */
+    border-radius: 5px; /* Rounded corners */
+    text-align: center; /* Center the text */
+    position: relative; /* For positioning */
+    margin: 20px 0; /* Margin above and below the countdown */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); /* Subtle shadow for depth */
 }
 
-.countdown span {
-    display: block;
-    font-size: 30px; /* Taille du texte du compte à rebours */
-    color: #ff0000; /* Couleur du texte */
+/* Optional: Add a pulse animation when the countdown is active */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
 }
 
-.countdown .label {
-    font-size: 18px; /* Taille du texte pour le libellé */
-    color: #555; /* Couleur grise pour le libellé */
+.countdown.active {
+    animation: pulse 1s infinite; /* Apply pulse animation */
 }
+
