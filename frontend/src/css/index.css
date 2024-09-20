@@ -5,35 +5,42 @@
     --color4: #EEEEEE;
     --color5: #31363f69;
 }
+
+
  * {
     margin: 0;
     padding: 0;
     text-decoration: none;
     list-style: none;
 }
+
+
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    /* background-color: #1e1e1e; */
+    color: #d3d3d3;
+    display: flex;
+    flex-direction: row;
+
+    /* justify-content: center; */
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
 #app {
     width: 100vw;
     height: 100vh;
-    background-image: url(back.svg);
+    /* background-image: url(back.svg); */
     background-repeat: no-repeat;
     background-size: cover;
     display: flex;
     justify-content: center;
     align-items: center;
 } 
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Roboto', sans-serif;
-    background-color: #1e1e1e;
-    color: #d3d3d3;
-    display: flex;
-
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    overflow: hidden;
-}
 
 #home {
     text-align: center;
@@ -337,6 +344,7 @@ button:hover {
 /* Style pour le chat ou la partie droite */
 .chat {
     flex: 1;
+    width: 50px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;

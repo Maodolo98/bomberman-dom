@@ -23,6 +23,7 @@ class Socket {
         this.ws.onmessage = (event) => {
             try {
                 const data = JSON.parse(event.data);
+                // console.log("-----------------",data)
                 if (callback) {
                     callback(data);
                 }

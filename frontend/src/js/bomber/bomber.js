@@ -560,7 +560,7 @@ class Game extends router.Component {
     render() {
         return createElement('div', { id: 'container' }, [
             new Map(this, this.stateManager).render(),
-            new Chat(this, this.stateManager).render(),
+            
         ]);
     }
 }

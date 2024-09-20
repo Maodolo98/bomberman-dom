@@ -167,13 +167,13 @@ func GamePlay(req *models.Request, conn *websocket.Conn) {
 	}
 
 	// Ensure that the game has started before allowing actions
-	if team.State != models.TeamPlaying {
-		err := conn.WriteJSON(map[string]string{"error": "Game not started or already finished"})
-		if err != nil {
-			return
-		}
-		return
-	}
+	// if team.State != models.TeamPlaying {
+	// 	err := conn.WriteJSON(map[string]string{"error": "Game not started or already finished"})
+	// 	if err != nil {
+	// 		return
+	// 	}
+	// 	return
+	// }
 
 	// Find the player who sent the request
 	player := team.GetPlayer(req.PlayerId)
