@@ -122,7 +122,7 @@ class Game extends router.Component {
         super(props);
         this.router = props.router;
         this.stateManager = stateManager;
-
+        this.undisplay()
         this.TIME_LIMIT = 10;
         this.timePassed = 0;
         this.timeLeft = this.TIME_LIMIT;
@@ -463,6 +463,10 @@ class Game extends router.Component {
         })
 
     }
+    undisplay()  {
+        const chatt= document.getElementById('chat')
+        chatt.style.display = 'none'
+    }
 
     explodeBomb(bombElement) {
         if (bombElement.className === "explosion") return
@@ -564,5 +568,6 @@ class Game extends router.Component {
         ]);
     }
 }
+
 
 export default Game;

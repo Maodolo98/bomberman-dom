@@ -202,7 +202,7 @@ class WaitingRoom extends router.Component {
 
   componentDidMount() {
     ws.onMessage(this.onMessage.bind(this));
-    this.countdown(20);
+    this.countdown(80000);
   }
 
   componentWillUnmount() {
