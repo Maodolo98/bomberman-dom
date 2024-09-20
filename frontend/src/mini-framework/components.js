@@ -12,6 +12,11 @@ export default class Component {
     // Initialization logic for subclasses
     init() {}
 
+
+    disableControls() {
+        removeListeners(window, "keydown", this.handleKeyDown);
+    }
+    
     // Update component state and handle re-rendering
     setState(newState) {
         const oldState = { ...this.state };

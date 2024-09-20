@@ -4,87 +4,6 @@ import models from "./models/type.js";
 import { ws } from "../fonction/socket.js";
 const { createElement, addListener, removeListeners } = router;
 
-class Chat extends router.Component {
-    constructor(props, stateManager) {
-        super(props, stateManager);
-        const resp = new models.Response().fromJSON(stateManager.state);
-        this.state = {
-            messages: [],
-            newMessage: '',
-        };
-        this.state = { ...this.state, ...resp.toObject() };
-
-    }
-
-    handleSendMessage = () => {
-        const message_input = document.getElementById('newMessage')
-
-        if (message_input.value.trim() === '') {
-            return;
-        }
-
-        const req = {
-            "playerId": this.state.id,
-            "teamId": this.state.team.id,
-            "nickname": this.state.nickname,
-            "message": {
-                "content": message_input.value,
-            },
-            "type": "chat"
-        }
-
-        message_input.value = '';
-        ws.send(req);
-    };
-
-    handleInputFocus = () => {
-        console.log('Input focused');
-        this.props.disableControls()
-    };
-
-    handleInputBlur = () => {
-        console.log('Input blurred');
-        this.props.activateControls()
-    };
-
-    generateBooleanArray(number) {
-        if (number === 3) {
-            return [true, true, true];
-        } else if (number === 2) {
-            return [true, true, false];
-        } else if (number === 1) {
-            return [true, false, false];
-        } else {
-            // Handle other cases if needed
-            return [false, false, false];
-        }
-    }
-
-    render() {
-        const playersObj = this.props.stateManager.state.team.players
-        return createElement('div', { id: 'chat' }, [
-            createElement('div', { class: 'chat_header' }, [
-                playersObj.map(player => {
-                    return createElement('div', { class: 'player', id: `${player.id}-life` }, [
-                        createElement('img', { src: `/src/assets/avatars/${player.avatar}.svg`, alt: player.nickname }),
-                        createElement('p', {}, player.nickname),
-                        createElement('div', { class: 'player-status' }, player.status),
-                        createElement('div', { class: 'player-life' }, [
-                            [true, true, true].map((life, index) => {
-                                return createElement('i', { class: `${life ? 'bx bxs-bomb' : 'bx bx-bomb'}` }, '');
-                            })
-                        ]),
-                    ]);
-                }),
-            ]),
-            createElement('div', { id: 'chat_s' }),
-            createElement('div', { class: 'newMessage' }, [
-                createElement('input', { id: 'newMessage', type: 'text', value: '', oninput: '', onfocus: this.handleInputFocus, onblur: this.handleInputBlur }),
-                createElement('input', { id: 'ss-submit', type: 'button', value: 'Submit', onClick: () => { this.handleSendMessage() },onfocus: this.handleInputFocus, onblur: this.handleInputBlur }),
-            ]),
-        ]);
-    }
-}
 
 
 class Map extends router.Component {
@@ -465,7 +384,10 @@ class Game extends router.Component {
     }
     undisplay()  {
         const chatt= document.getElementById('chat')
+        if (chatt) {
         chatt.style.display = 'none'
+        }
+
     }
 
     explodeBomb(bombElement) {

@@ -42,13 +42,23 @@ class Chat extends router.Component {
 
   handleInputFocus = () => {
     console.log("Input focused");
-    this.props.disableControls();
+    // this.props.disableControls();
   };
+  disableControls() {
+    removeListeners(window, "keydown", this.handleKeyDown);
+}
+
 
   handleInputBlur = () => {
     console.log("Input blurred");
-    this.props.activateControls();
+    // this.props.activateControls();
   };
+  activateControls() {
+    const player = this.stateManager.state
+    if (player.life > 0) {
+        addListener(window, "keydown", this.handleKeyDown);
+    }
+}
 
   generateBooleanArray(number) {
     if (number === 3) {
@@ -116,6 +126,22 @@ class Chat extends router.Component {
   }
 }
 
+
+export function removeListeners(element) {
+    if (!element._listenerId) return;
+    const listeners = elementListenersMap.get(element._listenerId);
+    if (listeners) {
+        Object.keys(listeners).forEach(eventType => {
+            const eventListeners = listeners[eventType];
+            if (Array.isArray(eventListeners)) {
+                eventListeners.forEach(listener => element.removeEventListener(eventType, listener));
+            } else {
+                element.removeEventListener(eventType, eventListeners);
+            }
+        });
+    }
+    elementListenersMap.delete(element._listenerId);
+}
 
 // WaitingRoom Component
 class WaitingRoom extends router.Component {
@@ -202,7 +228,7 @@ class WaitingRoom extends router.Component {
 
   componentDidMount() {
     ws.onMessage(this.onMessage.bind(this));
-    this.countdown(80000);
+    this.countdown(20);
   }
 
   componentWillUnmount() {
