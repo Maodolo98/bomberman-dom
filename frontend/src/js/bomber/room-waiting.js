@@ -260,17 +260,22 @@ class WaitingRoom extends router.Component {
     
     
     const resp = new models.Response().fromJSON(data);
-    switch (resp.type) {
-      case "chat":
-        this.chatMessage(resp);
-        return;
-    }
-
     if (data.type === "join") {
       this.setState({
         team: { ...this.state.team, players: resp.team.players },
       });
     }
+    switch (resp.type) {
+      case "chat":
+        this.chatMessage(resp);
+        return;
+    case "join":
+        console.log("aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa")
+        this.updateChatPlayers()
+            return;
+    }
+
+
 
     if (data.type === "playing") {
       this.setState({
@@ -280,6 +285,40 @@ class WaitingRoom extends router.Component {
       this.router.navigate("/game");
     }
     }
+
+// Méthode pour mettre à jour les avatars des joueurs dans le chat
+updateChatPlayers() {
+  const playersObj = this.state.team.players;
+
+  // Sélectionne le conteneur du chat où les avatars des joueurs seront affichés
+  const chatHeader = document.querySelector(".chat_header");
+
+  // Vider le chat_header avant d'ajouter les nouveaux joueurs
+  chatHeader.innerHTML = "";
+
+  // Ajout des avatars des joueurs dans le chat
+  playersObj.forEach(player => {
+      const playerElement = createElement("div", { class: "player", id: `${player.id}-life` }, [
+          createElement("img", {
+              src: `/src/assets/avatars/${player.avatar}.svg`,
+              alt: player.nickname,
+          }),
+          createElement("p", {}, player.nickname),
+          createElement("div", { class: "player-status" }, player.status),
+          createElement("div", { class: "player-life" }, [
+              [true, true, true].map((life, index) => {
+                  return createElement(
+                      "i",
+                      { class: `${life ? "bx bxs-bomb" : "bx bx-bomb"}` },
+                      ""
+                  );
+              }),
+          ]),
+      ]);
+
+      chatHeader.appendChild(playerElement);
+  });
+}
     
     addChatToBody(props, stateManager) {
   const chatInstance = new Chat(props, stateManager);

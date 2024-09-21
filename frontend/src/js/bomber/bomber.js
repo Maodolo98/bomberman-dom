@@ -383,9 +383,18 @@ class Game extends router.Component {
 
     }
     undisplay()  {
-        const chatt= document.getElementById('chat')
-        if (chatt) {
+        const chatt= document.getElementById('chat_s')
+        const chatts= document.getElementById('newMessage')
+        const subt =    document.getElementById('ss-submit')
+        const taille= document.getElementById('chat')
+        if (chatt && chatts && subt) {
         chatt.style.display = 'none'
+        chatts.style.display = 'none'
+        subt.style.display = 'none'
+
+        }
+        if (taille) {
+        taille.style.height = '100px'
         }
 
     }
